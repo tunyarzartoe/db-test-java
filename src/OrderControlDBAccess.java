@@ -236,15 +236,15 @@ public class OrderControlDBAccess {
 			ArrayList<Customer> customerList = new ArrayList<Customer>();
 			try{
 				if(con != null) {
-					String sql = 	"SELECT 商品ID, 商品名, 単価 " +
-									"FROM 商品マスタ;";
+					String sql = 	"SELECT ID, NAME, TEL " +
+									"FROM CUSTOMER;";
 					pstmt = con.prepareStatement(sql);
 					rs = pstmt.executeQuery();
 					while(rs.next() == true) {
-						String id = rs.getString("商品ID");
-						String name = rs.getString("商品名");
-						int price = rs.getInt("単価");
-						Customer cust = new Customer(id, name, price);
+						int id = rs.getInt("ID");
+						String name = rs.getString("NAME");
+						String tel = rs.getString("TEL");
+						Customer cust = new Customer(tel, name, id);
 						customerList.add(cust);
 					}
 				}
