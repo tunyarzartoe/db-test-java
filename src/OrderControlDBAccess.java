@@ -228,4 +228,49 @@ public class OrderControlDBAccess {
 		closeConnection(con);
 		return count;
 	}
+	// Customerリストを取得する
+		public ArrayList<Customer> findAllCustomers() {
+			Connection con = createConnection();
+			PreparedStatement pstmt = null;
+			ResultSet rs = null;
+			ArrayList<Customer> customerList = new ArrayList<Customer>();
+			try{
+				if(con != null) {
+					String sql = 	"SELECT 商品ID, 商品名, 単価 " +
+									"FROM 商品マスタ;";
+					pstmt = con.prepareStatement(sql);
+					rs = pstmt.executeQuery();
+					while(rs.next() == true) {
+						String id = rs.getString("商品ID");
+						String name = rs.getString("商品名");
+						int price = rs.getInt("単価");
+						Customer cust = new Customer(id, name, price);
+						customerList.add(cust);
+					}
+				}
+			} catch(SQLException e) {
+				System.out.println(
+						"DB切断時にエラーが発生しました（商品検索）。");
+				e.printStackTrace();
+			} finally {
+				try{
+					if(rs != null) {
+						rs.close();
+					}
+				} catch(SQLException e) {
+					System.out.println("DB切断時にエラーが発生しました。");
+					e.printStackTrace();
+				}
+				try{
+					if(pstmt != null) {
+						pstmt.close();
+					}
+				} catch(SQLException e) {
+					System.out.println("DB切断時にエラーが発生しました。");
+					e.printStackTrace();
+				}
+			}
+			closeConnection(con);
+			return customerList;
+		}
 }

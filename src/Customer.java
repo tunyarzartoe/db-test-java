@@ -4,7 +4,7 @@ public class Customer implements Serializable{
 	private int id;			//顧客ID
 	private String name;	//氏名
 	private String tel;		//電話番号
-	public Customer(int id, String name, String tel) {
+	public Customer(String tel, String name, int id) {
 		super();
 		this.id = id;
 		this.name = name;
