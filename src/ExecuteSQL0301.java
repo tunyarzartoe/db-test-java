@@ -4,7 +4,7 @@ import java.util.ArrayList;
 public class ExecuteSQL0301 {
 	public static void main(String[] args) {
 		OrderControlDBAccess db = new OrderControlDBAccess();
-		int price = 1200;	// 検索条件の単価（任意に設定）
+		int price = 2000;	// 検索条件の単価（任意に設定）
 
 		ArrayList<ProductBean> list = db.findProductsByPrice(price);
 
